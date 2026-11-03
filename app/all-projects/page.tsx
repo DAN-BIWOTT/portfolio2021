@@ -57,6 +57,14 @@ export default function AllProjectsPage() {
             ))}
           </div>
           <div className="mt-3">
+            {project.articleLink && (
+              <a
+                href={project.articleLink}
+                className="mb-2 mr-2 inline-flex text-sm text-link hover:underline hover:underline-offset-4"
+              >
+                Read case study
+              </a>
+            )}
             {project.githubLink && (
               <a
                 href={project.githubLink}

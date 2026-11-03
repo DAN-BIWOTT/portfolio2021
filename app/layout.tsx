@@ -14,7 +14,8 @@ import { KeyboardRouter } from "@/components/keyboard-router";
 export const metadata: Metadata = {
   metadataBase: new URL("https://dankibiwott.com/"),
   title: "Dan Kibiwott | Home",
-  description: "Dan Kibiwott's portfolio",
+  description:
+    "Dan Kibiwott is a full-stack developer and machine learning engineer in Cambridge, building childcare workforce platforms, coaching software, finance tools, and Python research systems.",
 };
 
 export default function RootLayout({

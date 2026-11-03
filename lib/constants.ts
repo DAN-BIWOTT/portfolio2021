@@ -1,18 +1,98 @@
-export const allProjectItems = [
+type PortfolioProject = {
+  title: string;
+  descriptionSectionsArr: string[];
+  techStackArr: string[];
+  liveLinkArr: { linkDesc: string; link: string }[];
+  ipadPhotoLink?: string;
+  iphonePhotoLink?: string;
+  githubLink?: string;
+  articleLink?: string;
+  featured?: boolean;
+};
+
+export const allProjectItems: PortfolioProject[] = [
+  {
+    title: "CKC Induction Platform",
+    featured: true,
+    descriptionSectionsArr: [
+      "A staff induction and operations platform for Cambridge Kids Club, with dedicated staff, playleader, and admin workspaces. It brings together learning modules, evidence submissions, task reviews, practical training schedules, staff availability, and progress reporting.",
+      "Recent work adds club-specific tutorial authoring alongside global induction content, account-scoped data access, and practical session editing with revision checks. The platform combines a Next.js frontend with an Express API, PostgreSQL persistence, PDF learning media, and container-based deployment. CKC Assist remains a preview.",
+    ],
+    techStackArr: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Express 5",
+      "Prisma",
+      "PostgreSQL",
+      "TanStack Query",
+      "Editor.js",
+      "Google Cloud Storage",
+      "Docker",
+      "Caddy",
+    ],
+    liveLinkArr: [],
+  },
+  {
+    title: "Childcare Workforce Systems",
+    featured: true,
+    descriptionSectionsArr: [
+      "A website for presenting childcare workforce software, with case studies for staff induction and prototypes for recruitment and staff administration.",
+      "Built with Next.js and React, the site pairs responsive project pages with anonymised demonstration screenshots and a demo enquiry journey. It distinguishes existing platform workflows from early concepts and future integrations.",
+    ],
+    techStackArr: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Lucide",
+    ],
+    liveLinkArr: [
+      { linkDesc: "Website", link: "https://childworkforcesystems.co.uk/" },
+    ],
+  },
+  {
+    title: "Staff Induction Platform Showcase",
+    featured: true,
+    descriptionSectionsArr: [
+      "An interactive frontend showcase of staff, manager, and admin workflows, using fictional people and records. A guided walkthrough follows tutorial publishing, practical training requests and sign-off, task feedback and resubmission, supervision, and progress exports.",
+      "Built with HTML, CSS, and JavaScript, with browser-local persistence and resettable demo data. Role switching is a presentation control; authentication, file storage, AI, and external integrations are not connected. The hosted presentation is private.",
+    ],
+    techStackArr: [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "localStorage",
+      "Node.js",
+      "Playwright",
+    ],
+    liveLinkArr: [],
+  },
+  {
+    title: "Childcare Workforce Prototypes",
+    descriptionSectionsArr: [
+      "A set of interactive product concepts exploring childcare onboarding, staff administration, recruitment pipelines, compliance tracking, training, and multi-setting workforce oversight.",
+      "The prototypes use Next.js, React, and TypeScript to explore role-based navigation and staff-to-manager handoffs. They are frontend demonstrations; integrations, notifications, and AI assistance are simulated or presented as future work.",
+    ],
+    techStackArr: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "Lucide",
+    ],
+    liveLinkArr: [],
+  },
   {
     title: "Lab 004 - Proprietary Capital Systems",
+    featured: true,
+    articleLink: "/writing/lab-004-proprietary-capital-systems",
     descriptionSectionsArr: [
       "A months-long machine learning research and execution system that extended the ideas behind Arasaka into a complete experimental capital pipeline. I eventually stopped the live experiment after the evidence did not justify continuing it, but the project remains one of my strongest research and systems-engineering case studies.",
       "The project is organized as a modular Python system covering MT5 broker connectivity, data ingestion, cleaning, feature engineering, regime detection, ML-driven model signals, strategy construction, backtesting, risk aggregation, paper execution, loss-guard monitoring, scheduled jobs, logs, and post-run analysis.",
     ],
-    techStackArr: [
-      "Forex",
-      "Python",
-      "MetaTrader5",
-      "Risk",
-      "Research Logs",
-      "scikit-learn",
-    ],
+    techStackArr: ["Python", "MetaTrader5", "scikit-learn", "MQL5"],
     liveLinkArr: [],
   },
 
@@ -28,10 +108,10 @@ export const allProjectItems = [
     ],
     techStackArr: [
       "Laravel",
-      "Php",
+      "PHP",
       "Python",
       "ONNX",
-      "MySql",
+      "MySQL",
       "Heroku",
       "AWS EC2",
       "MQL5",
@@ -47,6 +127,7 @@ export const allProjectItems = [
 
   {
     title: "Gym Primer",
+    featured: true,
     ipadPhotoLink: "/mockups/projects/gym-primer-dashboard.png",
     iphonePhotoLink: "/mockups/projects/gym-primer-mobile.png",
     descriptionSectionsArr: [
@@ -54,13 +135,14 @@ export const allProjectItems = [
       "The client side handles workout delivery, logging, habits, check-ins, onboarding, and billing, while the admin area covers coach oversight, accounting, bookkeeping, and monitoring.",
     ],
     techStackArr: [
-      "Next.js",
-      "React",
+      "Next.js 16",
+      "React 19",
       "TypeScript",
       "Prisma",
       "PostgreSQL",
       "Auth.js",
       "Stripe",
+      "Stripe Connect",
       "Resend",
       "Sentry",
     ],
@@ -73,35 +155,19 @@ export const allProjectItems = [
   },
 
   {
-    title: "CKC Induction Platform",
-    descriptionSectionsArr: [
-      "A staff induction and operations platform for Cambridge Kids Club. Staff can work through tutorials, submit task evidence, manage profile details, and set regular or holiday availability across devices.",
-      "Admins can review submitted tasks, configure tutorial task details, reorder tutorials with drag-and-drop, upload PDFs as tutorial media, and manage holiday availability periods.",
-    ],
-    techStackArr: [
-      "Next.js",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "Docker",
-      "Caddy",
-    ],
-    liveLinkArr: [],
-  },
-
-  {
     title: "Finance Dashboard",
+    featured: true,
     ipadPhotoLink: "/mockups/projects/finance-dashboard.png",
     iphonePhotoLink: "/mockups/projects/finance-mobile.png",
     descriptionSectionsArr: [
-      "A personal finance and budgeting dashboard with saved budget plans, statement imports, bill analysis, and visual reporting.",
-      "The app pairs a React frontend with a GraphQL API and Postgres persistence, with deployment support through a Render blueprint.",
+      "A personal finance dashboard with statement imports, bill analysis, paid-bill checklists and uploads, saved budget plans, monthly rollover, and visual reporting.",
+      "The app pairs a React 19 frontend with a GraphQL Yoga API and PostgreSQL persistence. It also includes a forex investment analysis workspace and deployment support through a Render blueprint.",
     ],
     techStackArr: [
-      "React",
+      "React 19",
       "TypeScript",
       "Vite",
-      "TailwindCSS",
+      "Tailwind CSS 4",
       "GraphQL Yoga",
       "PostgreSQL",
       "Recharts",
@@ -121,13 +187,28 @@ export const allProjectItems = [
   },
 
   {
+    title: "World Integrity Engine",
+    descriptionSectionsArr: [
+      "A proof of concept for helping authors track rules, facts, timelines, and character knowledge across complex fictional worlds. It explores identifying logical and continuity conflicts while leaving creative decisions to the writer.",
+    ],
+    techStackArr: ["React", "JavaScript", "Vectors", "Azure AI Foundry"],
+    githubLink: "https://github.com/DAN-BIWOTT/World-Integrity-Engine",
+    liveLinkArr: [
+      {
+        linkDesc: "Project overview",
+        link: "https://dan-biwott.github.io/pages/world-integrity-engine.html",
+      },
+    ],
+  },
+
+  {
     title: "Design System",
     ipadPhotoLink: "/mockups/ipad/component_library_ipad.png",
     iphonePhotoLink: "/mockups/iphone/component_library_iphone.png",
     descriptionSectionsArr: [
       "This is my personal design system/philosophy based on Atomic Design by Brad Frost. This includes my theme and colour palette (used on this website), component primitives built on top of RadixUI and React Aria, and component composites constructed by integrating multiple primitives.",
     ],
-    techStackArr: ["TypeScript", "ReactJS", "TailwindCSS", "Vite"],
+    techStackArr: ["TypeScript", "React", "Tailwind CSS", "Vite"],
     githubLink: "https://github.com/DAN-BIWOTT/portfolio2021/tree/master",
     liveLinkArr: [],
   },
@@ -143,8 +224,12 @@ export const allProjectItems = [
       "This is a curiosity project in which I try to answer the question, 'Could machines have the potential for a more intimate connection with reality than beings of flesh and blood?' ",
       "I'm exploring how computer vision allows machines to gain a better understanding of reality because of all the spectrums it can perceive. Whether that leads to 'deeper' connection to reality than animals is a whole other can of worms.",
     ],
-    techStackArr: ["TypeScript", "ReactJS", "TailwindCSS", "Vite"],
-    githubLink: "https://github.com/DAN-BIWOTT/ckc-fifa-2026-next",
+    techStackArr: [
+      "Python",
+      "Machine Learning",
+      "Computer Vision",
+      "OpenImages",
+    ],
     liveLinkArr: [
       {
         linkDesc: "In-depth",
@@ -163,7 +248,13 @@ export const allProjectItems = [
       "This is a quick website intended to spice things up for the kids over the christmas period.",
       "(This Demo project uses anonymised participant data. Names shown are fictional or modified for demonstration purposes. No personal or identifying information of children is shared.)",
     ],
-    techStackArr: ["TypeScript", "ReactJS", "TailwindCSS", "Vite"],
+    techStackArr: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Framer Motion",
+    ],
     githubLink: "https://github.com/DAN-BIWOTT/ckc-fifa-2026-next",
     liveLinkArr: [
       {
@@ -184,15 +275,15 @@ export const allProjectItems = [
     ],
     techStackArr: [
       "React",
-      "GraphQl",
-      " Firebase",
-      " Hasura",
-      " Netlify",
-      " Postgres",
-      " Heroku",
-      " Html",
-      " Css",
-      " Js",
+      "GraphQL",
+      "Firebase",
+      "Hasura",
+      "Netlify",
+      "PostgreSQL",
+      "Heroku",
+      "HTML",
+      "CSS",
+      "JavaScript",
     ],
     githubLink: "https://github.com/DAN-BIWOTT/UniversityOfNursing",
     liveLinkArr: [
@@ -212,7 +303,7 @@ export const allProjectItems = [
     descriptionSectionsArr: [
       "A weekend's worth of design experiments with a test project.",
     ],
-    techStackArr: ["React", "GraphQl", "Html", "Css", "Scss", "Js"],
+    techStackArr: ["React", "GraphQL", "HTML", "CSS", "SCSS", "JavaScript"],
     githubLink: "https://github.com/DAN-BIWOTT/gastby-travel",
     liveLinkArr: [
       {
@@ -240,67 +331,59 @@ export const awardItems = [
   },
 ];
 
-export const featuredProjects = [
+// Keep homepage summaries and the complete project catalogue in sync.
+export const featuredProjects = allProjectItems
+  .filter((project) => project.featured)
+  .map((project) => ({
+    name: project.title,
+    description: project.descriptionSectionsArr[0],
+    tags: project.techStackArr,
+    websiteLink: project.liveLinkArr[0]?.link,
+    articleLink: project.articleLink,
+    githubLink: project.githubLink,
+  }));
+
+export const currentTechStack = [
   {
-    name: "Lab 004 - Proprietary Capital Systems",
-    description:
-      "A Python and MetaTrader5 forex research system with data ingestion, feature engineering, regime routing, scikit-learn signal models, risk aggregation, scheduled execution, loss-guard monitoring, broker reconciliation, and research charts generated from operational logs.",
-    tags: [
-      "Forex",
+    area: "Web applications",
+    technologies: [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Radix UI",
+    ],
+  },
+  {
+    area: "APIs & data",
+    technologies: [
+      "Node.js",
+      "Express",
+      "GraphQL Yoga",
+      "Prisma",
+      "PostgreSQL",
+    ],
+  },
+  {
+    area: "Product & operations",
+    technologies: [
+      "Auth.js",
+      "Stripe Connect",
+      "Resend",
+      "Sentry",
+      "Docker",
+      "Caddy",
+    ],
+  },
+  {
+    area: "Research & automation",
+    technologies: [
       "Python",
-      "MetaTrader5",
-      "Risk",
-      "Research Logs",
       "scikit-learn",
+      "MetaTrader5",
+      "MQL5",
+      "Windows OCR",
     ],
-    articleLink: "/writing/lab-004-proprietary-capital-systems",
-  },
-
-  {
-    name: "Arasaka Neural Bastion",
-    description:
-      "A forex and financial machine learning research pipeline deployed around AWS EC2, automation scripts, MQL5 integration, and experimental model-driven strategy development.",
-    tags: ["Forex", "Machine Learning", "AWS EC2", "MQL5", "Python"],
-    githubLink: "https://github.com/DAN-BIWOTT/Arasaka-Neural-Bastion",
-  },
-
-  {
-    name: "Gym Primer",
-    description:
-      "A multi-role coaching platform for personal trainers, clients, and platform admins. It covers coach operations, workout delivery, client check-ins, habit tracking, onboarding, billing, Stripe Connect payments, transactional email, and monitoring.",
-    tags: ["Next.js", "Prisma", "PostgreSQL", "Stripe", "Auth.js", "Sentry"],
-    websiteLink: "https://www.gymprimer.co.uk/",
-  },
-
-  {
-    name: "CKC Induction Platform",
-    description:
-      "A staff induction and operations platform for Cambridge Kids Club, with tutorials, task submissions, admin review workflows, staff availability, profile management, PDF tutorial media, and Docker-based deployment.",
-    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Docker"],
-  },
-
-  {
-    name: "Finance Dashboard",
-    description:
-      "A finance and budgeting dashboard with statement imports, bill analysis, saved budget plans, visual reporting, a GraphQL API, and Postgres-backed persistence.",
-    tags: ["React", "GraphQL", "PostgreSQL", "Recharts", "Render"],
-  },
-
-  {
-    name: "World Integrity Engine",
-    description:
-      "This is a Proof of Concept tool that helps authors maintain consistency across complex fictional worlds by tracking rules, facts, timelines, and knowledge states. It flags logical and continuity conflicts without influencing creative direction, allowing writers to focus on storytelling while keeping their worlds coherent.",
-    tags: [
-      "Many Worlds Theory",
-      "Machine Learning",
-      "React JS",
-      "Javascript",
-      "Vectors",
-      "Microsoft Azure AI Foundry",
-    ],
-    websiteLink:
-      "https://dan-biwott.github.io/pages/world-integrity-engine.html",
-    githubLink: "https://github.com/DAN-BIWOTT/World-Integrity-Engine",
   },
 ];
 

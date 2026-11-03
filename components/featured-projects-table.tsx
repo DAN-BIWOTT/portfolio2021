@@ -9,20 +9,16 @@ import {
 } from "@/components/ui/table";
 
 import { featuredProjects } from "@/lib/constants";
-
-const hasProjectLink = (project: (typeof featuredProjects)[number]) =>
-  Boolean(project.websiteLink || project.articleLink || project.githubLink);
+import Link from "next/link";
 
 export const FeaturedProjectsTable = () => {
-  const linkedProjectsFirst = [...featuredProjects].sort((a, b) => {
-    if (hasProjectLink(a) === hasProjectLink(b)) return 0;
-    return hasProjectLink(a) ? -1 : 1;
-  });
-
   return (
     <Table>
       <TableCaption>
-        See more in the All Projects page{" "}
+        See more on the{" "}
+        <Link href="/all-projects" className="text-link hover:underline">
+          All Projects page
+        </Link>{" "}
         <span className="hidden font-mono lg:inline">
           [Quick Shortcut - Press 5]
         </span>
@@ -35,9 +31,9 @@ export const FeaturedProjectsTable = () => {
         </TableRow>
       </TableHeader>
       <TableBody className="group">
-        {linkedProjectsFirst.map((project, index) => (
+        {featuredProjects.map((project) => (
           <TableRow
-            key={index}
+            key={project.name}
             className="transition-opacity duration-300 sm:hover:bg-background sm:group-hover:opacity-40 sm:group-hover:hover:opacity-100"
           >
             <TableCell className="pl-2 text-left align-top">
@@ -70,7 +66,9 @@ export const FeaturedProjectsTable = () => {
                   >
                     Website
                   </a>
-                  <span>, </span>
+                  {(project.articleLink || project.githubLink) && (
+                    <span>, </span>
+                  )}
                 </>
               )}
               {project.articleLink && (
@@ -94,6 +92,16 @@ export const FeaturedProjectsTable = () => {
                   GitHub
                 </a>
               )}
+              {!project.websiteLink &&
+                !project.articleLink &&
+                !project.githubLink && (
+                  <Link
+                    href="/all-projects"
+                    className="text-link hover:underline hover:underline-offset-4"
+                  >
+                    Details
+                  </Link>
+                )}
             </TableCell>
           </TableRow>
         ))}

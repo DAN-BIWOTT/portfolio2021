@@ -19,5 +19,7 @@ yarn build
 ## Content
 
 - Project and reading data lives in `lib/constants.ts`.
+- Homepage project summaries are derived from catalogue entries marked `featured`.
+- Current stack groups also live in `lib/constants.ts`; verify project stacks against their source manifests when updating them.
 - Articles live in `app/writing/_articles`.
 - Public images live in `public`.
